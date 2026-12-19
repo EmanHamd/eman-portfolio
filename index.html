@@ -1,121 +1,660 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eman Hamdy – Portfolio</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      background-color: #fdfdfd;
-      color: #333;
-    }
-    header {
-      background-color: #222;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    h2 {
-      color: #2c3e50;
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 10px;
-    }
-    iframe {
-      width: 100%;
-      height: 315px;
-      margin: 20px 0;
-      border: none;
-    }
-    .video-container {
-      margin-bottom: 40px;
-    }
-    footer {
-      background-color: #222;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 14px;
-    }
-    @media (max-width: 600px) {
-      iframe {
-        height: 200px;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eman Hamdy – Transmedia Artist &amp; Identity Researcher</title>
+    <meta
+      name="description"
+      content="Eman Hamdy (b. 1986, Egypt): Assistant Professor at Alexandria University and transmedia artist working with painting, video, performance and interactive design."
+    />
+    <meta name="theme-color" content="#f1ebe0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f1ebe0;
+        --paper-deep: #e7dfd0;
+        --ink: #1d2233;
+        --ink-soft: #4a5063;
+        --thread: #b3321f;
+        --rule: #cfc5b2;
+        --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+        --sans:
+          "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --gutter: clamp(1.25rem, 5vw, 4rem);
       }
-    }
-  </style>
-</head>
-<body>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1.0625rem/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection {
+        background: var(--thread);
+        color: var(--paper);
+      }
+      :focus-visible {
+        outline: 2px solid var(--thread);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.22em;
+        text-decoration-thickness: 1px;
+      }
+      a:hover {
+        color: var(--thread);
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--paper);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--rule);
+        border: 2px solid var(--paper);
+        border-radius: 6px;
+      }
 
-<header>
-  <h1>Eman Hamdy</h1>
-  <p>Assistant Professor | Transmedia Artist | Identity Researcher</p>
-</header>
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 0.6rem 1rem;
+        z-index: 50;
+      }
+      .skip:focus {
+        top: 1rem;
+      }
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    Eman Hamdy (b. 1986, Egypt) is an Assistant Professor at Alexandria University with a PhD titled
-    <em>"The Role of Transmedia in Expressing the Contemporary Egyptian Artist's Identity."</em>
-    Her interdisciplinary work spans painting, video art, performance, and interactive design. Eman’s research investigates themes of identity,
-    motherhood, alienation, and transformation, often within digital and political contexts. Her innovative approach aims to challenge traditional notions of
-    belonging and foster critical perspectives on contemporary Egyptian narratives.
-  </p>
-</section>
+      /* the thread: scroll progress drawn as a red line down the left edge */
+      .thread {
+        position: fixed;
+        left: clamp(0.6rem, 1.6vw, 1.4rem);
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--rule);
+        z-index: 20;
+        pointer-events: none;
+      }
+      .thread i {
+        position: absolute;
+        inset: 0;
+        background: var(--thread);
+        transform-origin: top;
+        transform: scaleY(var(--p, 0));
+      }
+      .thread b {
+        position: absolute;
+        left: -3px;
+        top: calc(var(--p, 0) * 100%);
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--thread);
+      }
 
-<section id="transmedia">
-  <h2>Transmedia Projects</h2>
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem var(--gutter) 0.9rem calc(var(--gutter) + 0.5rem);
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--rule);
+        font-size: 0.9rem;
+      }
+      nav .mark {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 1.05rem;
+        text-decoration: none;
+      }
+      nav ul {
+        display: flex;
+        gap: clamp(1rem, 3vw, 2rem);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav ul a {
+        text-decoration: none;
+        padding: 0.35rem 0;
+        border-bottom: 1px solid transparent;
+      }
+      nav ul a:hover,
+      nav ul a[aria-current="true"] {
+        color: var(--ink);
+        border-color: var(--thread);
+      }
 
-  <h3>Trans-Existence / Self-Rebirth (2024)</h3>
-  <p>
-    A multi-platform project including a short film, VR experience, installation, video game, interactive map, and thread painting.
-    The work explores identity transformation through motherhood and diaspora. It draws on Iman Mersal’s
-    <em>“How to Mend: Motherhood and Its Ghosts”</em>, using transmedia aesthetics to portray fragmentation, longing, and healing.
-  </p>
+      main,
+      footer {
+        padding-left: calc(var(--gutter) + 0.5rem);
+        padding-right: var(--gutter);
+      }
+      .wrap {
+        max-width: 72rem;
+        margin: 0 auto;
+      }
 
-  <div class="video-container">
-    <h4>False Awakening (2015)</h4>
-    <iframe src="https://player.vimeo.com/video/129461384" allowfullscreen></iframe>
-  </div>
+      /* hero */
+      .hero {
+        padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 6rem);
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-weight: 300;
+        font-variation-settings: "opsz" 144;
+        font-size: clamp(3.4rem, 11vw, 7.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--thread);
+        font-weight: 300;
+      }
+      .roles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.6rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+      .roles li + li::before {
+        content: "";
+        display: inline-block;
+        width: 0.35rem;
+        height: 0.35rem;
+        margin-right: 1.6rem;
+        border-radius: 50%;
+        background: var(--thread);
+        vertical-align: middle;
+      }
+      @media (max-width: 560px) {
+        .roles li + li::before {
+          display: none;
+        }
+        .roles {
+          flex-direction: column;
+          gap: 0.2rem;
+        }
+      }
 
-  <div class="video-container">
-    <h4>Fictions: Part 1 (2012)</h4>
-    <iframe src="https://www.youtube.com/embed/NP2JD07VF3E" allowfullscreen></iframe>
-  </div>
+      section {
+        padding-block: clamp(3rem, 8vw, 6rem);
+        border-top: 1px solid var(--rule);
+      }
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(1.9rem, 4vw, 2.8rem);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0 0 1.5rem;
+        text-wrap: balance;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: clamp(1.5rem, 5vw, 5rem);
+      }
+      @media (max-width: 800px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+      .prose {
+        max-width: 68ch;
+      }
+      .prose p {
+        margin: 0 0 1.2em;
+        text-wrap: pretty;
+      }
+      .lede {
+        font-family: var(--serif);
+        font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+        line-height: 1.45;
+        font-weight: 350;
+      }
+      .lede em {
+        color: var(--thread);
+      }
 
-  <div class="video-container">
-    <h4>Aporia (2013)</h4>
-    <iframe src="https://www.youtube.com/embed/QX-643-sbyA" allowfullscreen></iframe>
-  </div>
+      /* featured project */
+      .feature {
+        background: var(--ink);
+        color: var(--paper);
+        border-top: 0;
+        margin-inline: calc(-1 * var(--gutter));
+        margin-left: calc(-1 * (var(--gutter) + 0.5rem));
+        padding-inline: calc(var(--gutter) + 0.5rem) var(--gutter);
+      }
+      .feature h2 {
+        color: var(--paper);
+      }
+      .feature h2 span {
+        display: block;
+        font-style: italic;
+        font-weight: 300;
+        color: #e7a99d;
+      }
+      .feature .prose {
+        color: #d9d6cf;
+      }
+      .feature a:hover {
+        color: #e7a99d;
+      }
+      .forms {
+        list-style: none;
+        margin: 2.5rem 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: 0 2rem;
+      }
+      .forms li {
+        padding: 0.85rem 0;
+        border-top: 1px solid #ffffff2e;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        font-weight: 350;
+      }
 
-  <div class="video-container">
-    <h4>Strange Like Sensation (2013)</h4>
-    <iframe src="https://www.youtube.com/embed/UOOMIEN4VC4" allowfullscreen></iframe>
-  </div>
-</section>
+      /* works */
+      .works {
+        display: grid;
+        gap: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 2.5rem;
+      }
+      @media (max-width: 800px) {
+        .works {
+          grid-template-columns: 1fr;
+        }
+      }
+      .work h3 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: 1.35rem;
+        margin: 0.9rem 0 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: baseline;
+      }
+      .work h3 small {
+        font: 400 0.9rem var(--sans);
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .frame {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--ink);
+        overflow: hidden;
+      }
+      .frame iframe,
+      .frame button {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .frame button {
+        cursor: pointer;
+        color: var(--paper);
+        background: linear-gradient(135deg, #1d2233, #2b3150);
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.7rem;
+        font: 500 0.9rem var(--sans);
+      }
+      .frame button svg {
+        width: 3.4rem;
+        height: 3.4rem;
+        transition: transform 0.5s var(--ease);
+      }
+      .frame button:hover svg,
+      .frame button:focus-visible svg {
+        transform: scale(1.12);
+      }
+      .frame button circle {
+        fill: var(--thread);
+      }
+      .frame button:focus-visible {
+        outline-offset: -4px;
+        outline-color: var(--paper);
+      }
 
-<section id="exhibitions">
-  <h2>Selected Exhibitions</h2>
-  <ul>
-    <li>2020 – De*sync #6, CIC, Cairo, Egypt</li>
-    <li>2016 – Roznama 5, Medrar, Cairo</li>
-    <li>2015 – La Compagnie, Marseille, France</li>
-    <li>2013 – Deutsche Bank KunstHalle, Berlin, Germany</li>
-    <li>2012 – Villa Romana Open Studios, Florence, Italy</li>
-    <li>2011 – XV Biennale de la Méditerranée, Thessaloniki, Greece</li>
-  </ul>
-</section>
+      /* exhibitions */
+      .shows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .shows li {
+        display: grid;
+        grid-template-columns: 5rem 1fr;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--rule);
+        transition: padding-left 0.5s var(--ease);
+      }
+      .shows li:first-child {
+        border-top: 1px solid var(--rule);
+      }
+      .shows li:hover {
+        padding-left: 0.6rem;
+      }
+      .shows time {
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        color: var(--thread);
+        font-variant-numeric: tabular-nums;
+      }
+      .shows strong {
+        font-weight: 500;
+        display: block;
+      }
+      .shows span {
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
 
-<footer>
-  &copy; 2025 Eman Hamdy | Alexandria University | Portfolio created by hand.
-</footer>
+      footer {
+        padding-block: 2.5rem 3rem;
+        border-top: 1px solid var(--rule);
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+      }
 
-</body>
+      /* one authored moment: hero rises in; thread draws as you scroll */
+      @media (prefers-reduced-motion: no-preference) {
+        .hero h1,
+        .roles {
+          animation: rise 1.1s var(--ease) both;
+        }
+        .roles {
+          animation-delay: 0.18s;
+        }
+        @keyframes rise {
+          from {
+            opacity: 0;
+            transform: translateY(1.2rem);
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <div class="thread" aria-hidden="true"><i></i><b></b></div>
+
+    <nav aria-label="Primary">
+      <a class="mark" href="#top">Eman Hamdy</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#transmedia">Projects</a></li>
+        <li><a href="#works">Films</a></li>
+        <li><a href="#exhibitions">Exhibitions</a></li>
+      </ul>
+    </nav>
+
+    <main id="top">
+      <header class="hero">
+        <div class="wrap">
+          <h1>Eman <em>Hamdy</em></h1>
+          <ul class="roles">
+            <li>Assistant Professor</li>
+            <li>Transmedia Artist</li>
+            <li>Identity Researcher</li>
+          </ul>
+        </div>
+      </header>
+
+      <section id="about">
+        <div class="wrap split">
+          <h2>About</h2>
+          <div class="prose">
+            <p class="lede">
+              Eman Hamdy (b. 1986, Egypt) is an Assistant Professor at
+              Alexandria University with a PhD titled
+              <em
+                >“The Role of Transmedia in Expressing the Contemporary Egyptian
+                Artist’s Identity.”</em
+              >
+            </p>
+            <p>
+              Her interdisciplinary work spans painting, video art, performance,
+              and interactive design. Eman’s research investigates themes of
+              identity, motherhood, alienation, and transformation, often within
+              digital and political contexts. Her innovative approach aims to
+              challenge traditional notions of belonging and foster critical
+              perspectives on contemporary Egyptian narratives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="transmedia" class="feature">
+        <div class="wrap split">
+          <h2>
+            Transmedia Projects
+            <span>Trans-Existence / Self-Rebirth (2024)</span>
+          </h2>
+          <div>
+            <div class="prose">
+              <p>
+                A multi-platform project including a short film, VR experience,
+                installation, video game, interactive map, and thread painting.
+                The work explores identity transformation through motherhood and
+                diaspora. It draws on Iman Mersal’s
+                <em>“How to Mend: Motherhood and Its Ghosts”</em>, using
+                transmedia aesthetics to portray fragmentation, longing, and
+                healing.
+              </p>
+            </div>
+            <ul class="forms" aria-label="Forms the project takes">
+              <li>Short film</li>
+              <li>VR experience</li>
+              <li>Installation</li>
+              <li>Video game</li>
+              <li>Interactive map</li>
+              <li>Thread painting</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="works">
+        <div class="wrap">
+          <h2>Video works</h2>
+          <div class="works">
+            <article class="work">
+              <div
+                class="frame"
+                data-embed="https://player.vimeo.com/video/129461384?autoplay=1"
+                data-title="False Awakening (2015)"
+              ></div>
+              <h3>False Awakening <small>2015</small></h3>
+            </article>
+            <article class="work">
+              <div
+                class="frame"
+                data-embed="https://www.youtube.com/embed/NP2JD07VF3E?autoplay=1"
+                data-title="Fictions: Part 1 (2012)"
+              ></div>
+              <h3>Fictions: Part 1 <small>2012</small></h3>
+            </article>
+            <article class="work">
+              <div
+                class="frame"
+                data-embed="https://www.youtube.com/embed/QX-643-sbyA?autoplay=1"
+                data-title="Aporia (2013)"
+              ></div>
+              <h3>Aporia <small>2013</small></h3>
+            </article>
+            <article class="work">
+              <div
+                class="frame"
+                data-embed="https://www.youtube.com/embed/UOOMIEN4VC4?autoplay=1"
+                data-title="Strange Like Sensation (2013)"
+              ></div>
+              <h3>Strange Like Sensation <small>2013</small></h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="exhibitions">
+        <div class="wrap split">
+          <h2>Selected Exhibitions</h2>
+          <ul class="shows">
+            <li>
+              <time>2020</time>
+              <div>
+                <strong>De*sync #6</strong><span>CIC, Cairo, Egypt</span>
+              </div>
+            </li>
+            <li>
+              <time>2016</time>
+              <div><strong>Roznama 5</strong><span>Medrar, Cairo</span></div>
+            </li>
+            <li>
+              <time>2015</time>
+              <div>
+                <strong>La Compagnie</strong><span>Marseille, France</span>
+              </div>
+            </li>
+            <li>
+              <time>2013</time>
+              <div>
+                <strong>Deutsche Bank KunstHalle</strong
+                ><span>Berlin, Germany</span>
+              </div>
+            </li>
+            <li>
+              <time>2012</time>
+              <div>
+                <strong>Villa Romana Open Studios</strong
+                ><span>Florence, Italy</span>
+              </div>
+            </li>
+            <li>
+              <time>2011</time>
+              <div>
+                <strong>XV Biennale de la Méditerranée</strong
+                ><span>Thessaloniki, Greece</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>&copy; 2025 Eman Hamdy</span>
+        <span>Alexandria University · Portfolio created by hand.</span>
+      </div>
+    </footer>
+
+    <script>
+      // Videos load only on click: faster page, no third-party requests until asked.
+      document.querySelectorAll(".frame").forEach(function (f) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Play " + f.dataset.title);
+        b.innerHTML =
+          '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M23 18l17 10-17 10z" fill="#f1ebe0"/></svg><span>Play film</span>';
+        b.addEventListener("click", function () {
+          var i = document.createElement("iframe");
+          i.src = f.dataset.embed;
+          i.title = f.dataset.title;
+          i.allow = "autoplay; fullscreen; picture-in-picture";
+          i.allowFullscreen = true;
+          f.replaceChildren(i);
+          i.focus();
+        });
+        f.appendChild(b);
+      });
+
+      // Thread progress + current-section marker in the nav.
+      var root = document.documentElement,
+        links = [].slice.call(document.querySelectorAll("nav ul a"));
+      function onScroll() {
+        var max = root.scrollHeight - innerHeight;
+        root.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max) : 0);
+      }
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      var io = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting)
+              links.forEach(function (a) {
+                a.toggleAttribute(
+                  "aria-current",
+                  a.getAttribute("href") === "#" + e.target.id,
+                );
+                if (a.hasAttribute("aria-current"))
+                  a.setAttribute("aria-current", "true");
+              });
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      document.querySelectorAll("section[id]").forEach(function (s) {
+        io.observe(s);
+      });
+    </script>
+  </body>
 </html>
